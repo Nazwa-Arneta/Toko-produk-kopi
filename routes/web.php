@@ -7,6 +7,7 @@ use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
 /* ---------------------------- FRONTEND (publik) ---------------------------- */
+
 Route::get('/', [FrontendController::class, 'beranda'])->name('beranda');
 Route::get('/katalog', [FrontendController::class, 'katalog'])->name('katalog');
 Route::get('/produk/{id}', [FrontendController::class, 'detail'])->whereNumber('id')->name('produk.detail');
@@ -22,7 +23,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 /* ------------------------------ BACKEND (admin) ----------------------------- */
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', fn () => redirect()->route('admin.dashboard'));
+    Route::get('/', fn() => redirect()->route('admin.dashboard'));
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // export-pdf harus didaftarkan SEBELUM resource agar tidak tertangkap {produk}
@@ -30,4 +31,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('produk', ProdukController::class);
 
     Route::get('/aktivitas', [DashboardController::class, 'aktivitas'])->name('aktivitas');
+});
+Route::get('/fix-cache', function () {
+    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+    return 'DONE';
 });
