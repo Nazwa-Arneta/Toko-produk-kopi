@@ -138,20 +138,26 @@ class ProdukController extends Controller
     private function simpanGambar(Request $request, string $nama): string
     {
         $file = $request->file('gambar');
-        $dir = public_path('uploads/produk');
+        $dir = public_path('images/produk');
         if (! is_dir($dir)) {
             mkdir($dir, 0775, true);
         }
         $nama = time() . '_' . Str::slug($nama) . '.' . $file->getClientOriginalExtension();
         $file->move($dir, $nama);
 
-        return 'uploads/produk/' . $nama;
+        return 'images/produk/' . $nama;
     }
 
     private function hapusGambar(?string $path): void
     {
-        if ($path && str_starts_with($path, 'uploads/produk/') && file_exists(public_path($path))) {
-            @unlink(public_path($path));
+        if (! $path) {
+            return;
+        }
+        // Hapus foto lama, mau itu masih di uploads/ atau udah di images/
+        if (str_starts_with($path, 'uploads/produk/') || str_starts_with($path, 'images/produk/')) {
+            if (file_exists(public_path($path))) {
+                @unlink(public_path($path));
+            }
         }
     }
 
