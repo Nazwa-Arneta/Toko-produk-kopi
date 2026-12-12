@@ -1,0 +1,27 @@
+:root { --sb-w: 270px; }
+.admin-sidebar { width: var(--sb-w); background: var(--hr-dark); color: #E9DFCB; display: flex; flex-direction: column; min-height: 100vh; }
+.admin-main { margin-left: var(--sb-w); min-height: 100vh; }
+@media (max-width: 991.98px) { .admin-main { margin-left: 0; } .admin-sidebar-fixed { display: none; } }
+.admin-sidebar-fixed { position: fixed; top: 0; left: 0; z-index: 1030; }
+.sb-profile { text-align: center; padding: 1.8rem 1rem 1.2rem; border-bottom: 1px solid rgba(245,240,232,.15); }
+.sb-profile img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--hr-btn); }
+.sb-profile .nama { color: #F5F0E8; font-weight: 700; margin-top: .7rem; font-family: 'Playfair Display', serif; }
+.sb-profile .nim { font-size: .8rem; color: #CDBFA6; }
+.sb-profile .role { display: inline-block; margin-top: .4rem; background: var(--hr-badge); color: #fff; font-size: .7rem; padding: .15rem .7rem; border-radius: 999px; font-weight: 600; }
+.sb-nav { padding: 1rem .8rem; flex: 1; }
+.sb-nav a { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border-radius: 8px; color: #E9DFCB; text-decoration: none; margin-bottom: .25rem; font-weight: 500; }
+.sb-nav a:hover { background: rgba(245,240,232,.08); color: #fff; }
+.sb-nav a.active { background: var(--hr-btn); color: #fff; }
+.sb-logout { padding: 1rem .8rem 1.4rem; border-top: 1px solid rgba(245,240,232,.15); }
+.sb-logout button { width: 100%; background: #B3382C; color: #fff; border: 0; padding: .7rem 1rem; border-radius: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.sb-logout button:hover { background: #8F2B21; }
+.admin-topbar { background: var(--hr-card); border-bottom: 1px solid var(--hr-line); padding: .8rem 1.5rem; }
+.admin-content { padding: 1.5rem; }
+.stat-card { padding: 1.2rem 1.3rem; height: 100%; }
+.stat-card .angka { font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif; line-height: 1.1; }
+.stat-card .label { color: #6F6150; font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.stat-card .ikon { font-size: 1.6rem; color: var(--hr-btn); }
+.thumb-sm { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--hr-line); }
+table.dataTable thead th { background: #EFE6D6; white-space: nowrap; }
+.dataTables_wrapper .form-select, .dataTables_wrapper .form-control { display: inline-block; width: auto; }
+.preview-img { max-width: 240px; border-radius: 8px; border: 1px solid var(--hr-line); }

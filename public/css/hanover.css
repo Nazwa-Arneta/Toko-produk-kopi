@@ -1,0 +1,43 @@
+/* Hanover Roasters - palet: #F5F0E8 / #2B2118 / #A67C52 / #6B7A5E / #1E1A16 / #FFFDF8 (tanpa biru/ungu/pink/gradient) */
+:root {
+  --hr-bg: #F5F0E8;
+  --hr-dark: #2B2118;
+  --hr-btn: #A67C52;
+  --hr-btn-hover: #8C6842;
+  --hr-badge: #6B7A5E;
+  --hr-text: #1E1A16;
+  --hr-card: #FFFDF8;
+  --hr-line: #E3D9C8;
+  --bs-primary: #A67C52;
+  --bs-primary-rgb: 166,124,82;
+  --bs-link-color: #8C6842;
+  --bs-link-hover-color: #6B4F32;
+  --bs-body-color: #1E1A16;
+  --bs-body-bg: #F5F0E8;
+  --bs-body-font-family: 'Inter', 'DM Sans', system-ui, sans-serif;
+}
+body { background: var(--hr-bg); color: var(--hr-text); font-family: var(--bs-body-font-family); }
+h1, h2, h3, h4, h5, .font-title { font-family: 'Playfair Display', 'Fraunces', Georgia, serif; font-weight: 700; color: var(--hr-text); }
+a { color: var(--hr-btn-hover); }
+
+/* Tombol */
+.btn-hanover { background: var(--hr-btn); border-color: var(--hr-btn); color: #fff; font-weight: 600; border-radius: 8px; }
+.btn-hanover:hover, .btn-hanover:focus, .btn-hanover:active { background: var(--hr-btn-hover); border-color: var(--hr-btn-hover); color: #fff; }
+.btn-outline-hanover { border: 1.5px solid var(--hr-btn); color: var(--hr-btn-hover); font-weight: 600; border-radius: 8px; background: transparent; }
+.btn-outline-hanover:hover, .btn-outline-hanover.active { background: var(--hr-btn); color: #fff; border-color: var(--hr-btn); }
+.btn-wa { background: #3E6B4A; border-color: #3E6B4A; color: #fff; font-weight: 600; border-radius: 8px; }
+.btn-wa:hover { background: #2F5239; border-color: #2F5239; color: #fff; }
+
+/* Form */
+.form-control, .form-select { border-radius: 8px; border-color: #D8CCB8; background: #fff; }
+.form-control:focus, .form-select:focus { border-color: var(--hr-btn); box-shadow: 0 0 0 .2rem rgba(166,124,82,.25); }
+
+/* Card */
+.hr-card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: 8px; }
+.badge-kat { background: var(--hr-badge); color: #fff; font-weight: 600; letter-spacing: .02em; border-radius: 6px; }
+.harga { color: var(--hr-btn-hover); font-weight: 700; }
+
+/* Pagination (DataTables / Bootstrap) */
+.pagination { --bs-pagination-color: #6B4F32; --bs-pagination-hover-color: #6B4F32; --bs-pagination-hover-bg: #EFE6D6;
+  --bs-pagination-active-bg: #A67C52; --bs-pagination-active-border-color: #A67C52; --bs-pagination-active-color: #fff;
+  --bs-pagination-focus-color: #6B4F32; --bs-pagination-focus-bg: #EFE6D6; --bs-pagination-focus-box-shadow: 0 0 0 .2rem rgba(166,124,82,.25); }
