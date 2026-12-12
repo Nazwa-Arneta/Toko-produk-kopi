@@ -36,3 +36,12 @@ Route::get('/fix-cache', function () {
     \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
     return 'DONE';
 });
+Route::get('/cek-db', function () {
+    try {
+        $ada = \Illuminate\Support\Facades\Schema::hasTable('cache') ? 'ADA' : 'NGAK ADA';
+        $db = \Illuminate\Support\Facades\DB::connection()->getDatabaseName();
+        return "DB: $db | Tabel cache: $ada";
+    } catch (\Throwable $e) {
+        return 'ERROR DB: ' . $e->getMessage();
+    }
+});
